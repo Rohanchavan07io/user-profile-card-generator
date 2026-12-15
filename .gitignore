@@ -1,0 +1,21 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# AI Studio temporary files
+.aistudio/
+
+# Mac
+.DS_Store

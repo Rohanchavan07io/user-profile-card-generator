@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">Profile Card Generator</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#builder">Builder</a>
+          <a href="#validation-rules">Validation Rules</a>
+          <a href="#api-contract">API Contract</a>
+        </nav>
+        <button type="button" id="load-sample-btn" class="btn-secondary">
+          Load Sample
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="container main-content">
+      <div class="hero-intro">
+        <h1>Create a clean profile card in seconds</h1>
+        <p>
+          Submit your details to validate inputs on the server and preview a
+          responsive profile card instantly without reloading the page.
+        </p>
+      </div>
+
+      <section id="builder" class="workspace-grid" aria-label="Profile Builder">
+        <section class="panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Profile Details</h2>
+          <p class="panel-subtitle">
+            Enter your name, short biography, and an HTTP or HTTPS portrait URL.
+          </p>
+
+          <div
+            id="feedback-banner"
+            class="feedback-banner hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <form id="profile-form" novalidate>
+            <div class="field-group">
+              <div class="label-row">
+                <label for="name-input">Full Name</label>
+                <span id="name-counter" class="counter">0 / 50</span>
+              </div>
+              <input
+                id="name-input"
+                name="name"
+                type="text"
+                placeholder="e.g., Rohan Chavan"
+                autocomplete="name"
+                aria-required="true"
+              />
+              <p id="name-error" class="field-error hidden"></p>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="bio-input">Bio</label>
+                <span id="bio-counter" class="counter">0 / 300</span>
+              </div>
+              <textarea
+                id="bio-input"
+                name="bio"
+                rows="4"
+                placeholder="Third-year IT student passionate about software development."
+                aria-required="true"
+              ></textarea>
+              <p id="bio-error" class="field-error hidden"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="image-url-input">Profile Image URL</label>
+              <input
+                id="image-url-input"
+                name="image_url"
+                type="url"
+                placeholder="https://example.com/profile.jpg"
+                aria-required="true"
+              />
+              <p id="image-url-error" class="field-error hidden"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn-primary">
+                Generate Profile
+              </button>
+              <button type="button" id="reset-btn" class="btn-outline">
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Generated Profile Card</h2>
+          <p class="panel-subtitle">
+            Live output returned after server-side validation.
+          </p>
+
+          <div id="empty-state" class="empty-state">
+            <h3>No profile card generated yet</h3>
+            <p>
+              Complete the form and choose Generate Profile to preview your card
+              here without reloading the page.
+            </p>
+          </div>
+
+          <div id="card-container" class="hidden"></div>
+        </section>
+      </section>
+
+      <section class="reference-grid" aria-label="Validation and API Documentation">
+        <div id="validation-rules">
+          <h2>Server-Side Validation Rules</h2>
+          <p class="panel-subtitle">
+            Every submission is verified by Flask before a profile card is returned.
+          </p>
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type &amp; Format</th>
+                <th class="align-right">Max Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">name</td>
+                <td>Required, non-empty string</td>
+                <td class="mono align-right">50</td>
+              </tr>
+              <tr>
+                <td class="mono">bio</td>
+                <td>Required, non-empty string</td>
+                <td class="mono align-right">300</td>
+              </tr>
+              <tr>
+                <td class="mono">image_url</td>
+                <td>Valid HTTP or HTTPS URL</td>
+                <td class="mono align-right">2048</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="api-contract">
+          <h2>API Contract</h2>
+          <p class="panel-subtitle">
+            Requests are sent asynchronously via Fetch API to <code>POST /profile</code>.
+          </p>
+          <pre class="code-block"><code>{
+  "success": true,
+  "message": "Profile created successfully",
+  "profile": {
+    "name": "Rohan Chavan",
+    "bio": "Third-year IT student passionate about software development.",
+    "image_url": "https://example.com/profile.jpg"
+  }
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>User Profile Card Generator</span>
+        <span>Safe DOM rendering · Server-validated JSON API</span>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
